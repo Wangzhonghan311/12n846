@@ -1,0 +1,11 @@
+PASS: rejected (1,7,2,6) census identity
+K12n846 DT and flips OK. |H1| = 491401 eigenvalues 210 464
+PASS: rejected (97,1339) nontrivial unit-circle point
+PASS: rejected U = (700, relations
+K12n846 DT and flips OK. |H1| = 491401 eigenvalues 210 464
+PASS: rejected if wrap: ('simple root failed', 0, 0, 2, 4)
+K12n846 DT and flips OK. |H1| = 491401 eigenvalues 210 464
+(0, 0) at (1947, 2530) prime-field ranks 108 218
+(1, 3) at (97, 1339) prime-field ranks 108 218
+(0,0) at t1 has rank 110
+PASS: the wrong pairing sign collides already at d=1

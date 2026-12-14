@@ -1,0 +1,493 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{16,67,89}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Zhonghan Wang},pdftitle={The knot 12n846 has infinite topological concordance order},
+pdfsubject={A computer-assisted proof with a finite certificate and a conditional Lean 4 formalization}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Knot}{12n_{846}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tD}{\widetilde D}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arxref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength\parindent{1.35em}
+\setlength\emergencystretch{1.2em}
+\raggedbottom
+\title{\vspace{-1.5em}\bfseries The knot \(\Knot\) has infinite topological\\[2pt] concordance order}
+\author{Zhonghan Wang\\[-1pt]\small Independent Researcher\\[-1pt]\small\href{https://orcid.org/0009-0005-0318-3804}{ORCID 0009-0005-0318-3804}}
+\date{\small 14 December 2026 \quad$\cdot$\quad Preprint 1.0.0 \quad$\cdot$\quad Not peer reviewed}
+\ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=1\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that no positive multiple of \(\Knot\) is topologically slice.
+The five-fold cyclic branched cover has first homology
+\((\Z/701)^2\). To apply the Kirk--Livingston obstruction we evaluate
+Fox determinants at two points of a quadratic finite field.
+For a character on either eigenaxis, an odd number of zero
+coordinates gives odd multiplicity at the first point. If neither
+axis gives this obstruction, the linking form forces a mixed
+character supported on two coordinates with a simple zero at the
+second point. Two simple-root checks and 2,101
+nonvanishing checks suffice for all positive multiples.
+We give an exact certificate and a Lean~4 formalization conditional
+on geometric data and topological inputs.
+\end{abstract}
+
+\section{The remaining case}
+Collins identified the prime 701 in the five-fold cover as a computational
+obstacle for \(\Knot\) \cite[Ch.~8]{Col}. In their study of the smooth
+concordance order of the Conway knot, Donatone, Kegel, Lewark and Tru\"ol
+\cite[\S 4, p.~12]{DKLT} list \(\Knot\) as the only twelve-crossing knot
+of undetermined concordance order. They report that it is BPH-slice,
+which takes it outside the scope of their satellite test.
+
+\begin{theorem}\label{main}
+Let \(K=\Knot\) in the Hoste--Thistlethwaite table, with either orientation.
+For every integer \(n>0\), the connected sum \(K^{\# n}\) does not bound
+a properly embedded, locally flat disk in the standard four-ball.
+Consequently \(K\) has infinite order in both the topological and the
+smooth knot concordance groups.
+\end{theorem}
+
+The proof uses the two eigenspaces and the pairing idea of
+Collins \cite[\S 5.5]{Col}. We give the linear algebra needed here,
+including the sign of the second character in a pair.
+The computational step tests local multiplicities at two fixed points
+of conjugate inversion. This permits a calculation with \(55\)-by-\(55\)
+matrices over a field of size \(2803^2\), without factoring polynomials
+over a cyclotomic field of degree 700.
+
+\section{The slice obstruction}
+Put \(q=701\), let \(\zeta\) be a primitive \(q\)-th root of unity,
+and write \(E=\Q(\zeta)\) and \(\Lambda=E[t,t^{-1}]\). The involution
+\(h\mapsto h^*\) conjugates coefficients and replaces \(t\) by \(t^{-1}\).
+For an oriented knot \(J\), let \(X_5(J)\) be the five-fold cyclic cover
+of its exterior, let \(\Sigma_5(J)\) be its cyclic branched cover of
+the same degree, and put \(H(J)=H_1(\Sigma_5(J),\Z)\).
+The meridional exponent \(\epsilon\) on the exterior group gives
+\(\epsilon_5=\epsilon/5\) on the subgroup of the cover.
+Pull a character \(\chi:H(J)\to\F_q\) back by filling and abelianization.
+We use the right action
+\[
+ f\cdot\gamma=f\,\zeta^{\chi(\gamma)}t^{\epsilon_5(\gamma)}
+ \qquad(\gamma\in\pi_1 X_5(J)).
+\]
+Denote the order of \(H_1(X_5(J),\Lambda_\chi)\) by
+\(\Delta_{J,\chi}\), up to a unit of \(\Lambda\). We take order zero
+if there is a free summand.
+
+We use the obstruction of Kirk and Livingston \cite[Thm.~6.2]{KL}
+in the formulation of Herald, Kirk and Livingston
+\cite[Thm.~8.1]{HKL}. For the locally flat topological category
+see Miller \cite[Thm.~2.1]{Mil}. The primes \(5,q\) are distinct
+and odd. If \(J\) is topologically slice, there is a deck-invariant
+subgroup \(M\subset H(J)\) with \(M=M^\perp\) for the linking form,
+such that \emph{every} character killing this same \(M\) with nonzero
+order satisfies
+\begin{equation}\label{norm}
+ \Delta_{J,\chi}=c\,t^k(t-1)^e h h^*,\qquad
+ c\in E^\times,\quad k\in\Z,\quad h\in\Lambda .
+\end{equation}
+Here \(e=1\) for a nontrivial character and \(e=0\) for the trivial
+one. We only use the assertion when the order is nonzero.
+We will exhibit a violating character for every possible \(M\).
+
+\section{A marked presentation and its characters}
+\subsection{Diagram and cyclic kernel}
+Use the following oriented PD code from KnotInfo \cite{KI}, in row order.
+\[
+\begin{array}{rrrr}
+(1,7,2,6)&(12,4,13,3)&(14,5,15,6)&(7,16,8,17)\\
+(22,10,23,9)&(20,12,21,11)&(18,13,19,14)&(15,24,16,1)\\
+(2,17,3,18)&(4,20,5,19)&(10,22,11,21)&(8,24,9,23)
+\end{array}
+\]
+As a check, turning the diagram over reverses the cyclic order and
+interchanges over and under. The resulting signed DT code and
+flip bits are \texttt{lalcFGhKJIlABED.010111011000}, as in
+the SnapPy census entry \texttt{K12n846} \cite{Snap}.
+
+Number the Wirtinger arcs \(0,\ldots,11\) by increasing label of their
+terminal incoming underpass. Each edge belongs to the arc ending at
+the first such label at or after it, cyclically. For a PD quadruple
+\((a,b,c,d)\), take \(W\) to be the arc containing \(b\).
+If \(d=b+1\) cyclically, take \(X,Y\) to be the arcs containing
+\(a,c\), respectively. Otherwise interchange \(X,Y\).
+Use meridians \(g_i\) with Wirtinger relation \(g_Wg_X=g_Yg_W\)
+and put \(m=g_{11}\). This fixes a choice of meridional direction.
+Changing all generators to their inverses interchanges the two
+conjugation conventions. Choose the orientation so that \(\epsilon(m)=1\).
+Reversing the orientation of a disk reverses its boundary, so the
+conclusion will be independent of this choice. The triples are
+\[
+\begin{array}{rrrr}
+(3,1,0)&(2,7,6)&(3,7,8)&(9,3,4)\\
+(5,0,11)&(6,11,10)&(7,9,10)&(0,8,9)\\
+(9,1,2)&(10,3,2)&(11,6,5)&(0,5,4).
+\end{array}
+\]
+Omit the final, redundant Wirtinger relation. For this particular
+list \texttt{Paper.last\_rel} also verifies the implication from the
+first eleven in an arbitrary group.
+
+Use the coset representatives \(1,m,\ldots,m^4\). Write
+\[
+ z=m^5,\qquad s_{j,i}=m^j g_i m^{-j-1},\qquad
+ s_{j,11}=1,\qquad s_{j+5,i}=z s_{j,i}z^{-1}.
+\]
+Reidemeister--Schreier rewriting gives \(z\) and the \(55\) generators
+\(s_{j,i}\), \(0\le j<5\), \(0\le i<11\). The usual last-sheet
+generator is \(s_{4,i}z\), an invertible change of generators with
+\(z\) retained. Rewriting each retained relation at each sheet gives
+\begin{equation}\label{rel}
+ s_{j,W}s_{j+1,X}s_{j+1,W}^{-1}s_{j,Y}^{-1}=1 .
+\end{equation}
+
+\subsection{The branched cover}
+Filling kills \(z\). Abelianizing \eqref{rel} now gives rows
+\(\mathbf e_{j,W}+\mathbf e_{j+1,X}-\mathbf e_{j+1,W}-\mathbf e_{j,Y}\),
+where sheet indices are cyclic and \(\mathbf e_{j,11}=0\).
+Order rows by sheet then crossing, and columns by sheet then arc.
+The determinant is \(-491401=-q^2\), checked in Section~\ref{cert}.
+Put
+\[
+\begin{aligned}
+ u&=(700,115,673,565,538,539,540,649,680,5,1,0),\\
+ v&=(700,525,25,134,160,161,162,54,167,140,1,0).
+\end{aligned}
+\]
+For both \((\lambda,w)=(210,u),(464,v)\), all twelve triples satisfy
+\(w_Y=w_W+\lambda(w_X-w_W)\) in \(\F_q\). The two values of \(\lambda\)
+are distinct, reciprocal and of order five. Thus \(s_{j,i}\mapsto
+\lambda^j w_i\) defines a nonzero character, an eigenvector for
+precomposition by the deck action induced by conjugation by \(m\).
+The two characters are independent. Together they give a surjection
+\(H(K)\to\F_q^2\), hence an isomorphism by the determinant.
+We use them in the indicated order as the basis of characters.
+
+\section{A single deleted column for all summands}
+Let \(J=K^{\# n}\) for \(n>0\). Van Kampen's theorem applied to the
+decomposing annuli identifies the exterior group with the free product
+of \(n\) knot groups amalgamated along a common meridian. We can use
+the designated \(m\) in each copy since oriented meridians are conjugate.
+Rewriting with the same five representatives gives a single \(z\)
+and \(55\) generators per copy. Each relation involves only one copy
+and possibly \(z\). Killing \(z\) and abelianizing therefore gives
+\[
+ H(J)=H(K)^{\oplus n},\qquad
+ \chi=((a_\nu,b_\nu))_{\nu=1}^n,\qquad a_\nu,b_\nu\in\F_q .
+\]
+
+This decomposition respects the linking forms. Indeed the lift of a
+decomposing sphere is again a sphere, since it is cyclically branched
+over two points. Capping either side by the branched cover of a ball
+with a trivial arc gives the corresponding oriented summand. In the
+exterior the annulus has a connected lift with core \(z\), so these
+are the same inclusions on first homology as in the presentation.
+Cycles and chains bounding multiples of them can be taken in their
+own punctured summands. The gluing map between boundary spheres
+reverses orientation. Both interiors retain their given orientations.
+Thus distinct summands pair to zero and each retains its original form.
+We repeat one oriented marking throughout. A change of lift acts by a deck isometry. In particular the
+coordinate matrices of the forms on the copies are identical.
+
+For a single pair \((a,b)\), set
+\[
+ p_{j,i}=\zeta^{\,a\,210^j u_i+b\,464^j v_i},\qquad
+ \tau_j=\begin{cases}1& 0\le j<4,\\t&j=4.\end{cases}
+\]
+The exponent of \(\zeta\) is read modulo \(q\). The action sends
+\(s_{j,i}\) to \(p_{j,i}\) and \(z\) to \(t\). Define \(P_{a,b}(t)\)
+with the same indexing as the integer matrix, using the following row
+for \eqref{rel}.
+\begin{equation}\label{row}
+ \mathbf e_{j,W}-\mathbf e_{j,Y}
+ +\tau_j\bigl(p_{j,W}\mathbf e_{j+1,X}
+               -p_{j,Y}\mathbf e_{j+1,W}\bigr).
+\end{equation}
+Write \(D_{a,b}=\det P_{a,b}\in\Z[\zeta][t]\).
+
+\begin{lemma}\label{product}
+If \(J\) is topologically slice, take \(M\) as in Section~2. For every
+\(\chi\) killing \(M\) with all \(D_{a_\nu,b_\nu}\ne0\), we have
+\begin{equation}\label{prod}
+ \prod_{\nu=1}^n D_{a_\nu,b_\nu}
+   =c\,t^k(t-1)^\ell h h^*,
+ \quad c\in E^\times,\quad k,\ell\in\Z,\quad h\in\Lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The Fox complex of the presentation computes twisted first homology
+with the chosen right action. Indeed the universal covers of the
+presentation complex and the space are simply connected. Their
+augmented free chain complexes are exact in degrees zero and one.
+Extending them to resolutions without changing the maps through degree
+two and tensoring with the right module gives the same first homology.
+
+Work over \(R=\Lambda[(t-1)^{-1}]\). The first boundary has entry
+\(t-1\) at \(z\), so projection away from \(z\) is an isomorphism
+from its kernel to the free module on the other coordinates.
+For the second boundary differentiate
+\(s_{j,W}s_{j+1,X}=s_{j,Y}s_{j+1,W}\) by the prefix rule and subtract
+the right side. On wrapping, the derivative of \(z s_{0,i}z^{-1}\)
+after projection contributes \(t\mathbf e_{0,i}\). This gives exactly
+\eqref{row}, including the convention that \(\mathbf e_{j,11}=0\).
+The projected rows form the block diagonal sum of the \(P_{a_\nu,b_\nu}\).
+
+Localization is flat. The nonzero determinant gives a torsion module
+over \(R\), hence also torsion before localization since the fraction
+field is unchanged. Localizing a diagonal presentation over the PID
+\(\Lambda\) shows that the product of these determinants agrees
+with \(\Delta_{J,\chi}\) up to a unit of \(R\). The units of \(R\)
+are exactly \(c t^k(t-1)^\ell\) by unique factorization. Apply \eqref{norm}.
+\end{proof}
+
+\section{Two tests for a norm}
+Let \(r=2803=4q-1\). This prime is \(3\bmod 4\). In
+\(\kappa=\F_r[\iota]\), where \(\iota^2=-1\), take
+\[
+ \omega=488+726\iota,\qquad
+ t_0=1947+2530\iota,\qquad t_1=97+1339\iota .
+\]
+Direct powering gives \(\omega^q=1\), \(\omega\ne1\), and
+\(t_i^{r+1}=1\), \(t_i\ne1\), for \(i=0,1\).
+A tilde denotes reduction via \(\Z[\zeta]\to\kappa\),
+\(\zeta\mapsto\omega\). Since \(\omega^r=\omega^{-1}\), the reduction
+of conjugation is Frobenius.
+
+\begin{lemma}\label{even}
+If \(D\in\Z[\zeta][t]\) has the form on the right of \eqref{prod}
+and \(\widetilde D\ne0\), the multiplicity of each of \(t_0,t_1\)
+in \(\widetilde D\) is even.
+\end{lemma}
+\begin{proof}
+The kernel of reduction is a conjugation-stable nonzero prime of the
+ring of integers \(\Z[\zeta]\). Localize there to obtain a discrete
+valuation ring. Divide \(h\) by a coefficient of minimal valuation,
+absorbing the scalar and its conjugate into \(c\). Now \(h,h^*\)
+both have integral coefficients locally and nonzero reductions.
+The minimum coefficient valuation is additive on products of Laurent
+polynomials, as is seen by multiplying their primitive reductions.
+Clearing any negative power of \(t-1\), and using
+\(\widetilde D\ne0\), shows that the adjusted \(c\) has valuation zero.
+Thus the equality reduces in \(\kappa(t)\).
+
+For \(\alpha=t_0,t_1\), the reduced involution sends \(t-\alpha\)
+to \(t^{-1}-\alpha^r=-\alpha^r t^{-1}(t-\alpha)\).
+It preserves the order at \(\alpha\), while \(t\) and \(t-1\)
+are units there. The two norm factors contribute equal multiplicities.
+\end{proof}
+
+\begin{proposition}[Finite certificate]\label{table}
+The entries in the last column are nonzero at the indicated point for
+every \(d\in\F_q^\times\). The middle column gives simple zeros.
+\[
+\begin{array}{ccl}
+\toprule
+\text{Point}&\text{Simple zero}&\text{Nonzero values}\\
+\midrule
+t_0&\tD_{0,0}&\tD_{d,0},\ \tD_{0,d}\\
+t_1&\tD_{1,3}&\tD_{d,-3/d},\ \tD_{0,0}\\
+\bottomrule
+\end{array}
+\]
+\end{proposition}
+The exact finite computation proving this proposition is given in
+Section~\ref{cert}. In particular each determinant used in either row
+is a nonzero polynomial after reduction, and hence also in characteristic
+zero. The simple roots are only asserted in the residue field.
+
+\section{Excluding all positive multiples}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose \(J=K^{\# n}\) is topologically slice for some \(n>0\).
+Fix \(M\) as in Section~2, and let \(L\) be its annihilator in
+\(\operatorname{Hom}(H(J),\F_q)\).
+
+\paragraph{Two orthogonal codes.}
+Identify the \(q\)-torsion in \(\Q/\Z\) with \(\F_q\) by sending
+\(a/q\) to \(a\bmod q\). The nonsingular symmetric linking form
+identifies \(H(J)\) with its dual, takes \(M\) to \(L\), and transports
+the form to the dual. Thus \(L=L^\perp\) for the transported form and
+\(\dim L=n\). Precomposition by the deck transformation corresponds
+under this identification to the inverse deck transformation. It is
+an isometry preserving \(L\).
+
+Since the projections to the two eigenspaces are polynomials in the
+action, \(L\) splits as their intersections with \(L\). Each eigenspace
+is isotropic because neither eigenvalue squares to one. In a single
+copy the cross pairing is therefore a nonzero scalar. By the marked
+orthogonal decomposition above it is the same scalar in every copy.
+It follows that there are subspaces \(A,B\leq\F_q^n\) with
+\begin{equation}\label{codes}
+ L=\{((x_\nu,y_\nu))_{\nu=1}^n:x\in A,\ y\in B\},
+ \qquad B=A^\perp
+\end{equation}
+where the last perpendicular is for the standard dot product.
+Indeed \(B\subseteq A^\perp\) and their dimensions agree.
+
+\paragraph{The first point forces pairs.}
+Use \((x,0)\) for \(x\in A\) in Lemma~\ref{product}.
+By Proposition~\ref{table} the multiplicity at \(t_0\) of the reduced
+product is exactly the number of zero coordinates of \(x\).
+This number is even by Lemma~\ref{even}. Taking \(x=0\) already
+forces \(n\) even. Thus every word in \(A\) has even weight, and
+the same argument with \((0,y)\) gives the same property for \(B\).
+
+For either code \(C=A,B\), the support of every subspace \(U\le C\)
+has even size. Indeed, if \(\dim U=s>0\), sum the weights of one
+representative of each line in \(U\). Each coordinate in the support
+contributes \((q^s-q^{s-1})/(q-1)=q^{s-1}\) times, an odd number.
+The zero subspace has empty support.
+
+For a nonzero coordinate functional \(f\) on \(C\), the set
+\(\supp C\setminus\supp(\ker f)\) consists of exactly the coordinates
+that are nonzero multiples of \(f\). It has even size. Hence every
+proportionality class of nonzero columns of a generator matrix contains
+at least two columns. There are at least \(\dim C\) such classes by
+rank, so \(2\dim C\le n\). As \(\dim A+\dim B=n\), equality holds
+for both codes. In particular \(A\) has no zero column, each class
+has exactly two columns, and representatives of the classes are
+linearly independent.
+
+\paragraph{The second point excludes a pair.}
+Reorder the coordinates to put one pair first. There is a
+\(d\in\F_q^\times\) such that \(x_2=d x_1\) for all \(x\in A\).
+Independence of the representative columns lets us choose
+\[
+ x=(1,d,0,\ldots,0)\in A,\qquad
+ y=(3,-3/d,0,\ldots,0)\in B .
+\]
+The second membership follows because \(3x'_1-3x'_2/d=0\)
+for every \(x'\in A\). By \eqref{codes} this character kills \(M\).
+Its reduced product is
+\[
+ \tD_{1,3}\,\tD_{d,-3/d}\,\tD_{0,0}^{\,n-2}.
+\]
+It has multiplicity one at \(t_1\) by Proposition~\ref{table}, also
+when \(n=2\). This contradicts Lemmas~\ref{product} and~\ref{even}.
+The topological class has infinite order. The smooth class maps to
+it under the forgetful homomorphism, so also has infinite order.
+\end{proof}
+
+\section{Exact verification}\label{cert}
+\begin{proof}[Proof of Proposition~\ref{table}]
+The accompanying program \texttt{certificates/verify.py} uses
+integer arithmetic and the Python standard library. The input consists
+of the diagram, the two character vectors, the eigenvalues, \(\omega\)
+and the two evaluation points given above. It checks primality by
+trial division, reconstructs the triples and verifies the eigenvector
+relations. Euclidean row operations on the integer relation matrix,
+tracking row exchanges, give the determinant stated in Section~3.
+
+For a point \(\alpha\), put \(P=\widetilde P_{a,b}\) and form
+\[
+ \mathcal J(\alpha)=
+ \begin{pmatrix}P(\alpha)&0\\P'(\alpha)&P(\alpha)\end{pmatrix}.
+\]
+Only the terms with \(\tau_4=t\) in \eqref{row} contribute to \(P'\).
+Replace each \(x+y\iota\) by the block
+\(\left(\begin{smallmatrix}x&-y\\y&x\end{smallmatrix}\right)\)
+over \(\F_r\). This doubles the rank over \(\kappa\).
+Ordinary elimination over \(\F_r\) gives
+\[
+\begin{array}{ccrr}
+\toprule
+(a,b)&\alpha&\rk_{\F_r} P(\alpha)&\rk_{\F_r}\mathcal J(\alpha)\\
+\midrule
+(0,0)&t_0&108&218\\
+(1,3)&t_1&108&218\\
+\bottomrule
+\end{array}
+\]
+Indeed, over \(\kappa[\eta]/(\eta^2)\) the matrix \(P(\alpha+\eta)\)
+has 54 unit pivots by the first rank. Invertible operations reduce
+it to \(54\) ones and one entry \(\beta\eta\) on the diagonal.
+Its rank as a \(\kappa\)-linear map is \(109\) by the second rank,
+so \(\beta\ne0\). Its determinant has zero constant term and nonzero
+linear term in \(\eta\), proving simplicity.
+
+For each integer \(d=1,\ldots,700\), the program checks rank \(110\)
+for the three triples
+\((d,0,t_0),(0,d,t_0),(d,-3/d,t_1)\), taking the inverse modulo \(q\).
+It also checks rank \(110\) for \((0,0,t_1)\). The resulting counts
+are \(1400/1400\), \(700/700\) and \(1/1\). These loops exhaust the
+last column of Proposition~\ref{table}.
+\end{proof}
+
+\paragraph{Scope of the formalization.}
+The accompanying Lean~4 project proves a conditional version of
+Theorem~\ref{main}. In \texttt{Paper.infinite\_order}, the geometric
+realization of the diagram, the marked geometric data, the Wirtinger
+and connected-sum facts, the slice obstruction and the basic concordance
+laws are inputs. This includes interpreting the filling and linking
+form and identifying the space invariant in the slice theorem with
+the order of twisted group homology. Starting with that group homology,
+\texttt{Paper.bar\_to\_fox} compares the localized order to the deleted
+determinant. The formalization also verifies the cyclic presentation,
+the transport of the pairing and the obstruction for all \(n>0\).
+One use of \texttt{native\_decide} for the finite tests adds a compiler
+trust dependency. A second statement, \texttt{Paper.infinite\_order\_if\_checked},
+takes those tests as an explicit hypothesis. Neither statement supplies
+an end-to-end construction of the geometric inputs.
+
+\paragraph{Contribution and use of AI.}
+Zhonghan Wang designed the search and selection criteria for open
+problems, directed this investigation and requested Lean~4
+verification. The author reviewed and revised the manuscript. OpenAI Codex carried out the literature search,
+developed the mathematical argument, found the finite-field witnesses,
+wrote and ran the verification code, produced the formalization and
+drafted the manuscript. The computational checks certify the specified
+calculations. They do not constitute independent human review of the
+proof or its use of the topological results.
+
+\begin{thebibliography}{9}
+\bibitem{Col}
+J.~Collins, \emph{On the concordance orders of knots},
+Ph.D. thesis, University of Edinburgh.
+\arxref{1206.0669} (2012).
+
+\bibitem{DKLT}
+C.~Donatone, M.~Kegel, L.~Lewark and P.~Tru\"ol,
+\emph{The Conway knot has infinite concordance order},
+\arxref{2606.30422v2} (2026).
+
+\bibitem{HKL}
+C.~Herald, P.~Kirk and C.~Livingston,
+\emph{Metabelian representations, twisted Alexander polynomials,
+knot slicing, and mutation}, Math. Z. \textbf{265} (2010), 925--949.
+\arxref{0804.1355}.
+
+\bibitem{KL}
+P.~Kirk and C.~Livingston,
+\href{https://doi.org/10.1016/S0040-9383(98)00039-1}{\emph{Twisted Alexander invariants, Reidemeister
+torsion, and Casson--Gordon invariants}},
+Topology \textbf{38} (1999), 635--661.
+
+\bibitem{KI}
+C.~Livingston and A.~H.~Moore,
+\href{https://knotinfo.org/homelinks/database_download.php}{\emph{KnotInfo: Table of Knot Invariants}},
+entry \texttt{12n\_846}, field \texttt{pd\_notation}.
+See also the \href{https://knotinfo.org/descriptions/pd_notation.html}{PD conventions}.
+Accessed 13 December 2026.
+
+\bibitem{Mil}
+A.~N.~Miller, \emph{A note on the topological sliceness of some
+2-bridge knots}, \arxref{1507.01616} (2015).
+
+\bibitem{Snap}
+\href{https://snappy.computop.org/censuses.html}{SnapPy, HTLinkExteriors},
+entry \texttt{K12n846}.
+\href{https://pypi.org/project/snappy-manifolds/1.4/}{\texttt{snappy-manifolds} 1.4}
+and \href{https://pypi.org/project/spherogram/2.4.1/}{\texttt{Spherogram} 2.4.1}.
+\end{thebibliography}
+\end{document}

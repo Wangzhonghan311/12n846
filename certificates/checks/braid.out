@@ -1,0 +1,15 @@
+base 0 0, root (1947,2530), derivative (2315,1448) collisions 0/1400
+base 0 0, root (1409,840), derivative (1021,1968) collisions 0/1400
+base 0 0, root (1409,1963), derivative (1021,835) collisions 0/1400
+base 0 0, root (1947,273), derivative (2315,1355) collisions 0/1400
+(0,0) simple 4
+(1,1) simple 0
+(1,2) simple 0
+base 1 3, root (571,298), derivative (463,1850) collisions 0/700
+base 1 3, root (1184,1221), derivative (1451,2755) collisions 0/700
+(1,3) simple 2
+base 1 4, root (893,2668), derivative (2607,1112) collisions 0/700
+base 1 4, root (408,2316), derivative (1240,682) collisions 0/700
+(1,4) simple 2
+(1,5) simple 0
+Braid checks passed.
