@@ -2,7 +2,13 @@
 
 [Zhonghan Wang](https://orcid.org/0009-0005-0318-3804) · Independent Researcher · Preprint 1.0.0 · 14 December 2026
 
-[Paper (PDF)](Wang_12n846_v1.0.0.pdf) · [LaTeX](src/main.tex) · [Exact certificate](certificates/verify.py) · [Lean theorem](lean/Paper.lean) · [External inputs](lean/Paper/External.lean) · [Licenses](LICENSE)
+[Paper (PDF)](12n846-author-revision.pdf) · [LaTeX](src/main.tex) · [Exact certificate](certificates/verify.py) · [Lean theorem](lean/Paper.lean) · [External inputs](lean/Paper/External.lean) · [Licenses](LICENSE)
+
+[Zenodo](https://doi.org/10.5281/zenodo.25440615) · [Lean 4 source](https://github.com/Wangzhonghan311/12n846/tree/a1051a9f0e7421ebd2f92eda6d8ef5d04f641c9f) · [Palomar record](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000305&version=1)
+
+The formalization verifies the algebraic obstruction for the five-layer presentation. It relies on external geometric and topological inputs.
+
+On 20 December 2026 the author attribution was clarified. The mathematical results, proofs and verification code are unchanged. [Original release](https://github.com/Wangzhonghan311/12n846/releases/tag/v1.0.0).
 
 This computer-assisted preprint argues that no positive connected sum of copies of 12n846 bounds a locally flat disk in the four-ball. It has not undergone journal peer review. The mathematical proof uses the Kirk–Livingston slice obstruction. The Lean result is conditional on explicit geometric and topological inputs.
 
@@ -48,8 +54,8 @@ If those dependencies and their build cache are already present, only the last c
 
 The PD and braid are from [KnotInfo](https://knotinfo.org/homelinks/database_download.php), row 12n_846. The [archived workbook](https://raw.githubusercontent.com/knotinfo-org/assets/21268f58a85eb059722b8fb2258362b634fc75df/knotinfo_data_complete.xlsx.zip) used during the calculation had uncompressed SHA-256 f106b1cdd7045c1b16e80d1168fe2c2408b6be34221c2465d9439175db16f943. The DT string is from [snappy-manifolds 1.4](https://pypi.org/project/snappy-manifolds/1.4/), HT_links row 2935, K12n846. The numerical conversion follows [Spherogram 2.4.1](https://pypi.org/project/spherogram/2.4.1/). The source datasets are not bundled. The literal inputs needed for the computation are included. The DT comparison checks the encoding and does not prove the geometric identification.
 
-Zhonghan Wang defined the problem-selection strategy, directed the investigation and requested Lean verification. The author reviewed and revised the manuscript. OpenAI Codex conducted the literature search, developed the proof, found the finite witnesses, wrote and ran the code, formalized the conditional result and drafted the text. Automated verification does not substitute for human peer review.
+Zhonghan Wang designed the problem search, directed the investigation, reviewed and revised the manuscript, and checked the argument and its finite-field witnesses. The author takes responsibility for the results. OpenAI Codex assisted with the literature search, proof development and finite-field witness search, wrote and ran the verification code, produced the Lean 4 formalization and drafted the manuscript. This preprint has not been peer reviewed.
 
 ## Archive
 
-Run `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS` to check all listed files. The paper was built with Tectonic 0.17.0. For the release build, set SOURCE_DATE_EPOCH to 1797206400 and run `tectonic src/main.tex` from this directory. Cross-references and the bibliography are included in the source.
+Run `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS` to check all listed files. To build this revision, run pdfLaTeX three times on src/main.tex.
